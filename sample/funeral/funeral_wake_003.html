@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>香典の相場はいくら？関係性別・年齢別の目安｜しののめ典礼社（見本）</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --c:#4a5d6e; --paper:#f6f7f6; --ink:#25292d;
+    --muted:color-mix(in srgb, var(--ink) 62%, var(--paper));
+    --line:color-mix(in srgb, var(--ink) 13%, var(--paper));
+    --tint:color-mix(in srgb, var(--c) 7%, var(--paper));
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--gothic); font-size:16px; line-height:1.95; color:var(--ink); background:var(--paper);
+    -webkit-text-size-adjust:100%; font-feature-settings:"palt" 0; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--c); outline-offset:3px; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 22px; }
+
+  /* 上の帯：印＋会社名 */
+  .bar { border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; gap:12px; min-height:64px; }
+  .bar a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .seal { flex:none; display:grid; place-items:center; width:38px; height:38px; border:1.5px solid var(--c);
+    border-radius:3px; color:var(--c); font-family:var(--mincho); font-weight:700; line-height:1; }
+  .seal span { writing-mode:vertical-rl; font-size:.72rem; letter-spacing:.06em; }
+  .seal.latin span { writing-mode:horizontal-tb; font-size:.86rem; letter-spacing:.04em; }
+  .bar .name { font-family:var(--mincho); font-weight:700; font-size:.98rem; letter-spacing:.08em; }
+
+  /* 表紙（一覧ページだけ） */
+  .cover { display:flex; flex-direction:row-reverse; align-items:flex-end; justify-content:space-between; gap:28px;
+    margin-top:28px; padding:38px 34px 36px; background:var(--tint); border:1px solid color-mix(in srgb, var(--c) 30%, var(--paper));
+    box-shadow:inset 0 0 0 7px var(--tint), inset 0 0 0 8px color-mix(in srgb, var(--c) 30%, var(--paper)); }
+  .cover h1 { writing-mode:vertical-rl; white-space:nowrap; font-family:var(--mincho); font-weight:700; font-size:2.15rem; line-height:1.3;
+    letter-spacing:.14em; color:var(--ink); }
+  .cover .lead { max-width:13em; font-size:.92rem; line-height:2; color:var(--muted); }
+  .cover .seal { width:64px; height:64px; margin-bottom:22px; border-width:2px; }
+  .cover .seal span { font-size:1.05rem; }
+  .cover .seal.latin span { font-size:1.3rem; }
+
+  /* 一覧 */
+  .group { margin-top:46px; }
+  .group h2 { font-family:var(--mincho); font-weight:700; font-size:1.18rem; letter-spacing:.06em; color:var(--c);
+    padding-bottom:10px; border-bottom:1px solid var(--c); }
+  .toc { list-style:none; }
+  .toc a { display:block; padding:18px 0 16px; border-bottom:1px solid var(--line); text-decoration:none; }
+  .toc .t { display:block; font-family:var(--mincho); font-weight:700; font-size:1.04rem; line-height:1.6; text-wrap:pretty; }
+  .toc .s { display:block; margin-top:4px; font-size:.82rem; line-height:1.75; color:var(--muted);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .toc a:hover .t { color:var(--c); }
+
+  /* 記事 */
+  .crumb { margin-top:26px; font-size:.8rem; color:var(--muted); }
+  .crumb a { text-decoration:none; border-bottom:1px solid var(--line); }
+  article h1 { margin-top:10px; font-family:var(--mincho); font-weight:700; font-size:1.62rem; line-height:1.55;
+    letter-spacing:.03em; text-wrap:balance; }
+  .note-top { margin-top:16px; padding:10px 14px; background:var(--tint); font-size:.8rem; line-height:1.8; color:var(--muted); }
+  article h2 { margin-top:44px; font-family:var(--mincho); font-weight:700; font-size:1.22rem; line-height:1.6; }
+  article h2::before { content:""; display:block; width:22px; height:2px; margin-bottom:12px; background:var(--c); }
+  article p { margin-top:14px; }
+  article ul { margin-top:14px; list-style:none; }
+  article li { position:relative; padding-left:1.1em; margin-top:8px; }
+  article li::before { content:""; position:absolute; left:.15em; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--c); }
+  /* 「項目: 目安」の箇条書きは表にする */
+  article ul.pairs { border-top:1px solid var(--line); }
+  article ul.pairs li { display:grid; grid-template-columns:7.5em 1fr; gap:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--line); }
+  article ul.pairs li::before { display:none; }
+  .k { font-weight:500; }
+  .v { font-family:var(--mincho); font-weight:700; font-size:1.02rem; color:var(--ink); }
+  /* 挨拶の文例は便箋風 */
+  article pre { margin-top:18px; padding:0 22px; white-space:pre-wrap; word-break:break-word; font-family:var(--mincho);
+    font-size:1rem; line-height:2.3; background:#fff; border:1px solid var(--line);
+    background-image:linear-gradient(transparent calc(2.3em - 1px), var(--line) 0); background-size:100% 2.3em;
+    background-position:0 0; }
+  article p.q { margin-top:26px; padding-left:2em; text-indent:-2em; font-family:var(--mincho); font-weight:700; font-size:1.04rem; }
+  article p.q::before { content:"問"; display:inline-block; width:1.5em; margin-right:.5em; text-indent:0; text-align:center;
+    color:#fff; background:var(--c); font-size:.8rem; line-height:1.6; vertical-align:.12em; }
+  .more { margin-top:52px; }
+  .more h2 { font-size:1rem; color:var(--muted); font-family:var(--gothic); font-weight:500; margin:0 0 4px; }
+  .more h2::before { display:none; }
+
+  /* 会社の案内 */
+  .house { margin-top:64px; padding:30px 26px; background:var(--tint); text-align:center; }
+  .house .seal { margin:0 auto 12px; }
+  .house p { font-family:var(--mincho); font-weight:700; letter-spacing:.06em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin-top:16px; padding:0 28px;
+    background:var(--c); color:#fff; font-size:.92rem; text-decoration:none; letter-spacing:.04em; }
+  .btn:hover { background:color-mix(in srgb, var(--c) 86%, #000); }
+  footer { padding:26px 0 40px; text-align:center; color:var(--muted); font-size:.72rem; line-height:1.9; }
+  @media (max-width:420px) {
+    .cover { padding:28px 22px 26px; gap:18px; }
+    .cover h1 { font-size:1.85rem; }
+    article h1 { font-size:1.42rem; }
+    article ul.pairs li { grid-template-columns:6em 1fr; gap:10px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="index.html"><span class="seal" aria-hidden="true"><span>しののめ</span></span><span class="name">しののめ典礼社（見本）</span></a></div></div>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">参列者向けのマナー</a>　／　葬儀・お通夜</p>
+  <article>
+  <h1>香典の相場はいくら？関係性別・年齢別の目安</h1>
+  <p class="note-top">※一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります。</p>
+  <p>香典の金額は故人との関係性や自分の年齢によって変わります。ここでは一般的に言われている目安を紹介しますので、参考程度に考えてください。</p>
+  <h2>関係性別の目安</h2>
+  <ul class="pairs"><li><span class="k">両親</span><span class="v">3万円〜10万円程度</span></li><li><span class="k">兄弟姉妹</span><span class="v">3万円〜5万円程度</span></li><li><span class="k">祖父母</span><span class="v">1万円〜3万円程度</span></li><li><span class="k">叔父・叔母などの親戚</span><span class="v">1万円程度</span></li><li><span class="k">友人・知人</span><span class="v">5千円〜1万円程度</span></li><li><span class="k">会社関係者</span><span class="v">5千円〜1万円程度</span></li></ul>
+  <h2>注意しておきたいポイント</h2>
+  <p>金額に4や9のつく数字は避けるのが無難とされています。また新札は「不幸を予期していた」と受け取られることがあるため、あえて折り目をつけたお札を包む慣習もあります。地域や家によって考え方が異なるため、迷った場合は年長の親族などに確認すると安心です。</p>
+  <h2>年齢による違い</h2>
+  <p>同じ関係性でも、自身の年齢が上がるほど金額の目安も上がる傾向があるとされています。20代であれば控えめな金額でも問題なく、無理のない範囲で用意すれば失礼にはあたりません。</p>
+  <h2>よくある迷い</h2>
+  <p class="q">夫婦で参列するとき、香典は1つにまとめますか</p>
+  <p>一般的には、夫婦で参列する場合も、1つの香典袋にまとめるとされています。金額は、個人で包む場合の目安を参考に、関係の深さに応じて考えます。連名にするときは、夫の氏名を中央に書き、妻は名前のみをその左に添える方法があります。</p>
+  <p class="q">包む金額が分からず、迷ったときはどうしますか</p>
+  <p>関係性別の目安を参考にしながら、自分の年齢や、故人との付き合いの深さを考えて決めるとされています。迷ったときは、親族や同じ立場の人に相談すると安心です。</p>
+  <p class="q">香典袋の表書きは、どう書き分けますか</p>
+  <p>仏式では「御霊前」「御香典」が使われることが多く、四十九日以降は「御仏前」が使われることがあります。ただし、宗派によって考え方が違う場合があり、浄土真宗では、初めから「御仏前」を使うとされています。神式は「御玉串料」、キリスト教式は「御花料」などがあります。宗教が分からない場合は、「御香典」と書く人もいますが、迷うときは確認すると安心です。</p>
+  <p class="q">香典の金額に迷うとき、連名で包むのは問題ありませんか</p>
+  <p>職場の同僚や友人同士で、連名にして包む方法もあります。その場合は、代表者の氏名を中央に書き、ほかの人の名前を左に並べるのが一般的とされています。人数が多いときは、別紙に氏名と金額をまとめて同封する方法もあります。</p>
+  <h2>香典を辞退されたときは</h2>
+  <p>訃報の案内に「香典はご辞退申し上げます」と書かれている場合があります。この場合は、無理に渡さず、遺族の意向を尊重するのが一般的です。代わりに、弔電や供花、お悔やみの言葉で気持ちを伝える方法もあります。ただし、供花も辞退されているケースがあるため、案内の内容を確認してから判断すると安心です。会社として香典を出す場合は、社内の慣習や総務の担当者に確認してから準備するとスムーズです。</p>
+  <section class="more"><h2>あわせて読む</h2><ul class="toc"><li><a href="funeral_wake_001.html"><span class="t">訃報を受けたらまず何をする？確認しておきたい情報と連絡</span></a></li><li><a href="funeral_wake_002.html"><span class="t">通夜と葬儀・告別式の違いは？どちらに参列すべきか</span></a></li></ul></section>
+  </article>
+  <section class="house">
+    <span class="seal" aria-hidden="true"><span>しののめ</span></span>
+    <p>しののめ典礼社（見本）</p>
+    <a class="btn" href="https://example.com/contact" rel="noopener">お問い合わせ</a>
+  </section>
+</main>
+<footer><div class="wrap">一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります<br>記事提供：GURUTTO</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>手続きと法要のしおり｜しののめ典礼社（見本）</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --c:#4a5d6e; --paper:#f6f7f6; --ink:#25292d;
+    --muted:color-mix(in srgb, var(--ink) 62%, var(--paper));
+    --line:color-mix(in srgb, var(--ink) 13%, var(--paper));
+    --tint:color-mix(in srgb, var(--c) 7%, var(--paper));
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--gothic); font-size:16px; line-height:1.95; color:var(--ink); background:var(--paper);
+    -webkit-text-size-adjust:100%; font-feature-settings:"palt" 0; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--c); outline-offset:3px; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 22px; }
+
+  /* 上の帯：印＋会社名 */
+  .bar { border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; gap:12px; min-height:64px; }
+  .bar a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .seal { flex:none; display:grid; place-items:center; width:38px; height:38px; border:1.5px solid var(--c);
+    border-radius:3px; color:var(--c); font-family:var(--mincho); font-weight:700; line-height:1; }
+  .seal span { writing-mode:vertical-rl; font-size:.72rem; letter-spacing:.06em; }
+  .seal.latin span { writing-mode:horizontal-tb; font-size:.86rem; letter-spacing:.04em; }
+  .bar .name { font-family:var(--mincho); font-weight:700; font-size:.98rem; letter-spacing:.08em; }
+
+  /* 表紙（一覧ページだけ） */
+  .cover { display:flex; flex-direction:row-reverse; align-items:flex-end; justify-content:space-between; gap:28px;
+    margin-top:28px; padding:38px 34px 36px; background:var(--tint); border:1px solid color-mix(in srgb, var(--c) 30%, var(--paper));
+    box-shadow:inset 0 0 0 7px var(--tint), inset 0 0 0 8px color-mix(in srgb, var(--c) 30%, var(--paper)); }
+  .cover h1 { writing-mode:vertical-rl; white-space:nowrap; font-family:var(--mincho); font-weight:700; font-size:2.15rem; line-height:1.3;
+    letter-spacing:.14em; color:var(--ink); }
+  .cover .lead { max-width:13em; font-size:.92rem; line-height:2; color:var(--muted); }
+  .cover .seal { width:64px; height:64px; margin-bottom:22px; border-width:2px; }
+  .cover .seal span { font-size:1.05rem; }
+  .cover .seal.latin span { font-size:1.3rem; }
+
+  /* 一覧 */
+  .group { margin-top:46px; }
+  .group h2 { font-family:var(--mincho); font-weight:700; font-size:1.18rem; letter-spacing:.06em; color:var(--c);
+    padding-bottom:10px; border-bottom:1px solid var(--c); }
+  .toc { list-style:none; }
+  .toc a { display:block; padding:18px 0 16px; border-bottom:1px solid var(--line); text-decoration:none; }
+  .toc .t { display:block; font-family:var(--mincho); font-weight:700; font-size:1.04rem; line-height:1.6; text-wrap:pretty; }
+  .toc .s { display:block; margin-top:4px; font-size:.82rem; line-height:1.75; color:var(--muted);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .toc a:hover .t { color:var(--c); }
+
+  /* 記事 */
+  .crumb { margin-top:26px; font-size:.8rem; color:var(--muted); }
+  .crumb a { text-decoration:none; border-bottom:1px solid var(--line); }
+  article h1 { margin-top:10px; font-family:var(--mincho); font-weight:700; font-size:1.62rem; line-height:1.55;
+    letter-spacing:.03em; text-wrap:balance; }
+  .note-top { margin-top:16px; padding:10px 14px; background:var(--tint); font-size:.8rem; line-height:1.8; color:var(--muted); }
+  article h2 { margin-top:44px; font-family:var(--mincho); font-weight:700; font-size:1.22rem; line-height:1.6; }
+  article h2::before { content:""; display:block; width:22px; height:2px; margin-bottom:12px; background:var(--c); }
+  article p { margin-top:14px; }
+  article ul { margin-top:14px; list-style:none; }
+  article li { position:relative; padding-left:1.1em; margin-top:8px; }
+  article li::before { content:""; position:absolute; left:.15em; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--c); }
+  /* 「項目: 目安」の箇条書きは表にする */
+  article ul.pairs { border-top:1px solid var(--line); }
+  article ul.pairs li { display:grid; grid-template-columns:7.5em 1fr; gap:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--line); }
+  article ul.pairs li::before { display:none; }
+  .k { font-weight:500; }
+  .v { font-family:var(--mincho); font-weight:700; font-size:1.02rem; color:var(--ink); }
+  /* 挨拶の文例は便箋風 */
+  article pre { margin-top:18px; padding:0 22px; white-space:pre-wrap; word-break:break-word; font-family:var(--mincho);
+    font-size:1rem; line-height:2.3; background:#fff; border:1px solid var(--line);
+    background-image:linear-gradient(transparent calc(2.3em - 1px), var(--line) 0); background-size:100% 2.3em;
+    background-position:0 0; }
+  article p.q { margin-top:26px; padding-left:2em; text-indent:-2em; font-family:var(--mincho); font-weight:700; font-size:1.04rem; }
+  article p.q::before { content:"問"; display:inline-block; width:1.5em; margin-right:.5em; text-indent:0; text-align:center;
+    color:#fff; background:var(--c); font-size:.8rem; line-height:1.6; vertical-align:.12em; }
+  .more { margin-top:52px; }
+  .more h2 { font-size:1rem; color:var(--muted); font-family:var(--gothic); font-weight:500; margin:0 0 4px; }
+  .more h2::before { display:none; }
+
+  /* 会社の案内 */
+  .house { margin-top:64px; padding:30px 26px; background:var(--tint); text-align:center; }
+  .house .seal { margin:0 auto 12px; }
+  .house p { font-family:var(--mincho); font-weight:700; letter-spacing:.06em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin-top:16px; padding:0 28px;
+    background:var(--c); color:#fff; font-size:.92rem; text-decoration:none; letter-spacing:.04em; }
+  .btn:hover { background:color-mix(in srgb, var(--c) 86%, #000); }
+  footer { padding:26px 0 40px; text-align:center; color:var(--muted); font-size:.72rem; line-height:1.9; }
+  @media (max-width:420px) {
+    .cover { padding:28px 22px 26px; gap:18px; }
+    .cover h1 { font-size:1.85rem; }
+    article h1 { font-size:1.42rem; }
+    article ul.pairs li { grid-template-columns:6em 1fr; gap:10px; }
+  }
+</style>
+<style>
+  .steps { margin-top:34px; text-align:center; }
+  .btn.big { display:flex; min-height:58px; width:100%; margin-top:0; font-family:var(--mincho); font-weight:700; font-size:1.08rem; letter-spacing:.12em; }
+  .steps ul { margin-top:22px; text-align:left; list-style:none; border-top:1px solid var(--line); }
+  .steps li { display:grid; grid-template-columns:6.5em 1fr; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); font-size:.88rem; line-height:1.75; }
+  .steps .k { font-family:var(--mincho); font-weight:700; color:var(--c); }
+  .steps .priv { margin-top:14px; font-size:.8rem; color:var(--muted); }
+  .omake { margin-top:64px; }
+  .omake .group { margin-top:0; }
+  .omake .group h2 { color:var(--muted); border-bottom-color:var(--line); font-size:1.04rem; }
+  .omake .cap { margin-bottom:6px; font-size:.82rem; color:var(--muted); line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="index.html"><span class="seal" aria-hidden="true"><span>しののめ</span></span><span class="name">しののめ典礼社（見本）</span></a></div></div>
+<main class="wrap">
+  <div class="cover"><h1>手続きと法要のしおり</h1><div><span class="seal" aria-hidden="true"><span>しののめ</span></span><p class="lead">命日を入れると、<br>手続きの期限と法要の日が<br>一覧になります。</p></div></div>
+  <section class="steps"><a class="btn big" href="aftercare.html">命日を入れてみる</a><ul><li><span class="k">法要の日</span><span class="v">初七日から三十三回忌まで</span></li><li><span class="k">手続きの期限</span><span class="v">国の主な制度。公式リンク付き</span></li><li><span class="k">カレンダー</span><span class="v">法要の日がスマホの予定に入ります</span></li></ul><p class="priv">入力した日付はこの端末の中だけで計算し、どこにも送りません。</p></section>
+  <div class="omake"><p class="cap">ご参列の方へ。葬儀・法事のマナーもあわせてご覧いただけます。</p>
+  <section class="group"><h2>参列者向けのマナー：葬儀・お通夜</h2><ul class="toc"><li><a href="funeral_wake_001.html"><span class="t">訃報を受けたらまず何をする？確認しておきたい情報と連絡</span><span class="s">訃報の連絡を受けたときは、慌てずにまず基本的な情報を確認することが大切です。落ち着いて対応するためのポイントを整理します。</span></a></li><li><a href="funeral_wake_002.html"><span class="t">通夜と葬儀・告別式の違いは？どちらに参列すべきか</span><span class="s">「通夜」と「葬儀・告別式」はどちらも故人を送る儀式ですが、目的や参列者の立場によって性格が異なります。違いを知っておくと当日の動きに迷いませ…</span></a></li><li><a href="funeral_wake_003.html"><span class="t">香典の相場はいくら？関係性別・年齢別の目安</span><span class="s">香典の金額は故人との関係性や自分の年齢によって変わります。ここでは一般的に言われている目安を紹介しますので、参考程度に考えてください。</span></a></li></ul></section>
+  <section class="group"><h2>葬儀の挨拶文例</h2><ul class="toc"><li><a href="funeral_speech_001.html"><span class="t">通夜の喪主挨拶の基本構成と文例</span><span class="s">通夜での喪主挨拶は、参列へのお礼と故人への思い、今後の案内を簡潔に伝えるのが基本です。長くなりすぎないことが大切とされています。</span></a></li><li><a href="funeral_speech_002.html"><span class="t">告別式・出棺の喪主挨拶の基本構成と文例</span><span class="s">告別式・出棺時の喪主挨拶は、葬儀の締めくくりとして参列者へ感謝を伝える最も重要な場面の一つです。基本構成を押さえておきましょう。</span></a></li><li><a href="funeral_speech_003.html"><span class="t">精進落としの挨拶文例｜開始・締めくくり・献杯の依頼</span><span class="s">精進落としは、葬儀・火葬を終えた後に僧侶や参列者をねぎらうための会食の席です。開始と締めくくりに喪主が短く挨拶を行います。</span></a></li></ul></section>
+  <section class="group"><h2>法事・法要</h2><ul class="toc"><li><a href="memorial_001.html"><span class="t">一周忌・三回忌…年忌法要の数え方と一覧</span><span class="s">法事は「回忌」という数え方で行うため、思ったより早いタイミングで訪れます。ここでは代表的な年忌の種類と数え方の基本を整理します。</span></a></li><li><a href="memorial_002.html"><span class="t">お布施の相場はいくら？金額の目安と表書きの書き方</span><span class="s">お布施は「お礼」であり明確な金額表がないため、多くの人が毎回頭を悩ませます。相場の目安と正しい表書きを押さえておきましょう。</span></a></li><li><a href="memorial_003.html"><span class="t">法要に参列するときの服装は？「平服」の意味と回数別の目安</span><span class="s">法事の服装は法要の回数が進むにつれて少しずつカジュアルになりますが、判断に迷う人は多いものです。基本の考え方を確認しておきましょう。</span></a></li></ul></section></div>
+  <section class="house">
+    <span class="seal" aria-hidden="true"><span>しののめ</span></span>
+    <p>しののめ典礼社（見本）</p>
+    <a class="btn" href="https://example.com/contact" rel="noopener">お問い合わせ</a>
+  </section>
+</main>
+<footer><div class="wrap">一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります<br>記事提供：GURUTTO</div></footer>
+
+</body>
+</html>

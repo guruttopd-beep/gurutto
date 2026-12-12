@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>訃報を受けたらまず何をする？確認しておきたい情報と連絡｜しののめ典礼社（見本）</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --c:#4a5d6e; --paper:#f6f7f6; --ink:#25292d;
+    --muted:color-mix(in srgb, var(--ink) 62%, var(--paper));
+    --line:color-mix(in srgb, var(--ink) 13%, var(--paper));
+    --tint:color-mix(in srgb, var(--c) 7%, var(--paper));
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--gothic); font-size:16px; line-height:1.95; color:var(--ink); background:var(--paper);
+    -webkit-text-size-adjust:100%; font-feature-settings:"palt" 0; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--c); outline-offset:3px; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 22px; }
+
+  /* 上の帯：印＋会社名 */
+  .bar { border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; gap:12px; min-height:64px; }
+  .bar a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .seal { flex:none; display:grid; place-items:center; width:38px; height:38px; border:1.5px solid var(--c);
+    border-radius:3px; color:var(--c); font-family:var(--mincho); font-weight:700; line-height:1; }
+  .seal span { writing-mode:vertical-rl; font-size:.72rem; letter-spacing:.06em; }
+  .seal.latin span { writing-mode:horizontal-tb; font-size:.86rem; letter-spacing:.04em; }
+  .bar .name { font-family:var(--mincho); font-weight:700; font-size:.98rem; letter-spacing:.08em; }
+
+  /* 表紙（一覧ページだけ） */
+  .cover { display:flex; flex-direction:row-reverse; align-items:flex-end; justify-content:space-between; gap:28px;
+    margin-top:28px; padding:38px 34px 36px; background:var(--tint); border:1px solid color-mix(in srgb, var(--c) 30%, var(--paper));
+    box-shadow:inset 0 0 0 7px var(--tint), inset 0 0 0 8px color-mix(in srgb, var(--c) 30%, var(--paper)); }
+  .cover h1 { writing-mode:vertical-rl; white-space:nowrap; font-family:var(--mincho); font-weight:700; font-size:2.15rem; line-height:1.3;
+    letter-spacing:.14em; color:var(--ink); }
+  .cover .lead { max-width:13em; font-size:.92rem; line-height:2; color:var(--muted); }
+  .cover .seal { width:64px; height:64px; margin-bottom:22px; border-width:2px; }
+  .cover .seal span { font-size:1.05rem; }
+  .cover .seal.latin span { font-size:1.3rem; }
+
+  /* 一覧 */
+  .group { margin-top:46px; }
+  .group h2 { font-family:var(--mincho); font-weight:700; font-size:1.18rem; letter-spacing:.06em; color:var(--c);
+    padding-bottom:10px; border-bottom:1px solid var(--c); }
+  .toc { list-style:none; }
+  .toc a { display:block; padding:18px 0 16px; border-bottom:1px solid var(--line); text-decoration:none; }
+  .toc .t { display:block; font-family:var(--mincho); font-weight:700; font-size:1.04rem; line-height:1.6; text-wrap:pretty; }
+  .toc .s { display:block; margin-top:4px; font-size:.82rem; line-height:1.75; color:var(--muted);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .toc a:hover .t { color:var(--c); }
+
+  /* 記事 */
+  .crumb { margin-top:26px; font-size:.8rem; color:var(--muted); }
+  .crumb a { text-decoration:none; border-bottom:1px solid var(--line); }
+  article h1 { margin-top:10px; font-family:var(--mincho); font-weight:700; font-size:1.62rem; line-height:1.55;
+    letter-spacing:.03em; text-wrap:balance; }
+  .note-top { margin-top:16px; padding:10px 14px; background:var(--tint); font-size:.8rem; line-height:1.8; color:var(--muted); }
+  article h2 { margin-top:44px; font-family:var(--mincho); font-weight:700; font-size:1.22rem; line-height:1.6; }
+  article h2::before { content:""; display:block; width:22px; height:2px; margin-bottom:12px; background:var(--c); }
+  article p { margin-top:14px; }
+  article ul { margin-top:14px; list-style:none; }
+  article li { position:relative; padding-left:1.1em; margin-top:8px; }
+  article li::before { content:""; position:absolute; left:.15em; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--c); }
+  /* 「項目: 目安」の箇条書きは表にする */
+  article ul.pairs { border-top:1px solid var(--line); }
+  article ul.pairs li { display:grid; grid-template-columns:7.5em 1fr; gap:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--line); }
+  article ul.pairs li::before { display:none; }
+  .k { font-weight:500; }
+  .v { font-family:var(--mincho); font-weight:700; font-size:1.02rem; color:var(--ink); }
+  /* 挨拶の文例は便箋風 */
+  article pre { margin-top:18px; padding:0 22px; white-space:pre-wrap; word-break:break-word; font-family:var(--mincho);
+    font-size:1rem; line-height:2.3; background:#fff; border:1px solid var(--line);
+    background-image:linear-gradient(transparent calc(2.3em - 1px), var(--line) 0); background-size:100% 2.3em;
+    background-position:0 0; }
+  article p.q { margin-top:26px; padding-left:2em; text-indent:-2em; font-family:var(--mincho); font-weight:700; font-size:1.04rem; }
+  article p.q::before { content:"問"; display:inline-block; width:1.5em; margin-right:.5em; text-indent:0; text-align:center;
+    color:#fff; background:var(--c); font-size:.8rem; line-height:1.6; vertical-align:.12em; }
+  .more { margin-top:52px; }
+  .more h2 { font-size:1rem; color:var(--muted); font-family:var(--gothic); font-weight:500; margin:0 0 4px; }
+  .more h2::before { display:none; }
+
+  /* 会社の案内 */
+  .house { margin-top:64px; padding:30px 26px; background:var(--tint); text-align:center; }
+  .house .seal { margin:0 auto 12px; }
+  .house p { font-family:var(--mincho); font-weight:700; letter-spacing:.06em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin-top:16px; padding:0 28px;
+    background:var(--c); color:#fff; font-size:.92rem; text-decoration:none; letter-spacing:.04em; }
+  .btn:hover { background:color-mix(in srgb, var(--c) 86%, #000); }
+  footer { padding:26px 0 40px; text-align:center; color:var(--muted); font-size:.72rem; line-height:1.9; }
+  @media (max-width:420px) {
+    .cover { padding:28px 22px 26px; gap:18px; }
+    .cover h1 { font-size:1.85rem; }
+    article h1 { font-size:1.42rem; }
+    article ul.pairs li { grid-template-columns:6em 1fr; gap:10px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="index.html"><span class="seal" aria-hidden="true"><span>しののめ</span></span><span class="name">しののめ典礼社（見本）</span></a></div></div>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">参列者向けのマナー</a>　／　葬儀・お通夜</p>
+  <article>
+  <h1>訃報を受けたらまず何をする？確認しておきたい情報と連絡</h1>
+  <p class="note-top">※一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります。</p>
+  <p>訃報の連絡を受けたときは、慌てずにまず基本的な情報を確認することが大切です。落ち着いて対応するためのポイントを整理します。</p>
+  <h2>確認しておきたい情報</h2>
+  <ul>
+  <li>通夜・葬儀・告別式の日時と会場</li>
+  <li>喪主の氏名と故人との続柄</li>
+  <li>宗教・宗派(仏式・神式・キリスト教式など)</li>
+  <li>家族葬か一般葬か、香典や供花の受け取りの有無</li>
+  </ul>
+  <h2>参列するかどうかの判断</h2>
+  <p>喪家によっては「家族葬のため参列辞退」といった案内がある場合があります。その際は無理に参列せず、後日改めて弔意を伝える方法を検討しましょう。</p>
+  <h2>会社や周囲への連絡</h2>
+  <p>仕事を休む必要がある場合は、忌引き休暇の規定を確認し、早めに上司や関係者へ連絡します。</p>
+  <h2>通夜・葬儀までの過ごし方</h2>
+  <p>訃報を受けてから通夜までは数日空くこともあります。焦って服装や香典を準備するのではなく、まずは日時と場所を正確に把握し、必要であれば喪服や香典袋を落ち着いて用意する時間に充てましょう。分からない点があれば、他の親族や共通の知人に確認すると安心です。</p>
+  <h2>よくある迷い</h2>
+  <p class="q">訃報を受けたとき、すぐに遺族へ電話してもよいですか</p>
+  <p>遺族は、さまざまな手配に追われている場合が多く、電話は負担になることがあります。まずは、知らせてくれた人や共通の知人から情報を得るのが一般的とされています。どうしても連絡が必要なときは、手短に弔意を伝え、返信を求めない形にすると、相手への配慮になります。</p>
+  <p class="q">メッセージアプリで、お悔やみを伝えてもよいですか</p>
+  <p>親しい間柄では、メッセージで弔意を伝える人もいます。その場合は、「お返事は不要です」とひと言添えると、相手の負担を減らせます。ただし、受け止め方は家や人によって違う場合があるため、目上の方には、改めて丁寧な形で伝えるとよいでしょう。</p>
+  <p class="q">訃報で「死因」を聞いてもよいですか</p>
+  <p>死因や亡くなった経緯は、遺族が話したい場合を除き、こちらから尋ねないのが一般的とされています。知らされていない場合は、そのままにして問題ありません。</p>
+  <p class="q">訃報を受けたあと、仕事の予定はどう調整すればよいですか</p>
+  <p>通夜や葬儀の日時が分かったら、早めに上司や同僚へ状況を伝えると、調整しやすくなります。会社によって、忌引きの扱いや申請の方法が異なる場合があるため、就業規則や総務の担当者に確認しておくと安心です。</p>
+  <h2>遠方で参列できないときは</h2>
+  <p>遠方や都合により参列できないときは、弔電を送る方法があります。そのほか、後日あらためて弔問したり、お悔やみの手紙を送ったりする方法もあります。香典を郵送する場合は、現金書留を使う方法があり、短い手紙を添えるのが一般的とされています。家族葬などで、香典や弔電を辞退する案内があるときは、その意向を尊重するのが大切です。宗教や地域によって違う場合があるため、判断に迷ったら、年長の親族などに相談すると安心です。</p>
+  <section class="more"><h2>あわせて読む</h2><ul class="toc"><li><a href="funeral_wake_002.html"><span class="t">通夜と葬儀・告別式の違いは？どちらに参列すべきか</span></a></li><li><a href="funeral_wake_003.html"><span class="t">香典の相場はいくら？関係性別・年齢別の目安</span></a></li></ul></section>
+  </article>
+  <section class="house">
+    <span class="seal" aria-hidden="true"><span>しののめ</span></span>
+    <p>しののめ典礼社（見本）</p>
+    <a class="btn" href="https://example.com/contact" rel="noopener">お問い合わせ</a>
+  </section>
+</main>
+<footer><div class="wrap">一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります<br>記事提供：GURUTTO</div></footer>
+
+</body>
+</html>

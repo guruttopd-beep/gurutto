@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>手続きと法要のしおり｜しののめ典礼社（見本）</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --c:#4a5d6e; --paper:#f6f7f6; --ink:#25292d;
+    --muted:color-mix(in srgb, var(--ink) 62%, var(--paper));
+    --line:color-mix(in srgb, var(--ink) 13%, var(--paper));
+    --tint:color-mix(in srgb, var(--c) 7%, var(--paper));
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--gothic); font-size:16px; line-height:1.95; color:var(--ink); background:var(--paper);
+    -webkit-text-size-adjust:100%; font-feature-settings:"palt" 0; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--c); outline-offset:3px; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 22px; }
+
+  /* 上の帯：印＋会社名 */
+  .bar { border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; gap:12px; min-height:64px; }
+  .bar a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .seal { flex:none; display:grid; place-items:center; width:38px; height:38px; border:1.5px solid var(--c);
+    border-radius:3px; color:var(--c); font-family:var(--mincho); font-weight:700; line-height:1; }
+  .seal span { writing-mode:vertical-rl; font-size:.72rem; letter-spacing:.06em; }
+  .seal.latin span { writing-mode:horizontal-tb; font-size:.86rem; letter-spacing:.04em; }
+  .bar .name { font-family:var(--mincho); font-weight:700; font-size:.98rem; letter-spacing:.08em; }
+
+  /* 表紙（一覧ページだけ） */
+  .cover { display:flex; flex-direction:row-reverse; align-items:flex-end; justify-content:space-between; gap:28px;
+    margin-top:28px; padding:38px 34px 36px; background:var(--tint); border:1px solid color-mix(in srgb, var(--c) 30%, var(--paper));
+    box-shadow:inset 0 0 0 7px var(--tint), inset 0 0 0 8px color-mix(in srgb, var(--c) 30%, var(--paper)); }
+  .cover h1 { writing-mode:vertical-rl; white-space:nowrap; font-family:var(--mincho); font-weight:700; font-size:2.15rem; line-height:1.3;
+    letter-spacing:.14em; color:var(--ink); }
+  .cover .lead { max-width:13em; font-size:.92rem; line-height:2; color:var(--muted); }
+  .cover .seal { width:64px; height:64px; margin-bottom:22px; border-width:2px; }
+  .cover .seal span { font-size:1.05rem; }
+  .cover .seal.latin span { font-size:1.3rem; }
+
+  /* 一覧 */
+  .group { margin-top:46px; }
+  .group h2 { font-family:var(--mincho); font-weight:700; font-size:1.18rem; letter-spacing:.06em; color:var(--c);
+    padding-bottom:10px; border-bottom:1px solid var(--c); }
+  .toc { list-style:none; }
+  .toc a { display:block; padding:18px 0 16px; border-bottom:1px solid var(--line); text-decoration:none; }
+  .toc .t { display:block; font-family:var(--mincho); font-weight:700; font-size:1.04rem; line-height:1.6; text-wrap:pretty; }
+  .toc .s { display:block; margin-top:4px; font-size:.82rem; line-height:1.75; color:var(--muted);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .toc a:hover .t { color:var(--c); }
+
+  /* 記事 */
+  .crumb { margin-top:26px; font-size:.8rem; color:var(--muted); }
+  .crumb a { text-decoration:none; border-bottom:1px solid var(--line); }
+  article h1 { margin-top:10px; font-family:var(--mincho); font-weight:700; font-size:1.62rem; line-height:1.55;
+    letter-spacing:.03em; text-wrap:balance; }
+  .note-top { margin-top:16px; padding:10px 14px; background:var(--tint); font-size:.8rem; line-height:1.8; color:var(--muted); }
+  article h2 { margin-top:44px; font-family:var(--mincho); font-weight:700; font-size:1.22rem; line-height:1.6; }
+  article h2::before { content:""; display:block; width:22px; height:2px; margin-bottom:12px; background:var(--c); }
+  article p { margin-top:14px; }
+  article ul { margin-top:14px; list-style:none; }
+  article li { position:relative; padding-left:1.1em; margin-top:8px; }
+  article li::before { content:""; position:absolute; left:.15em; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--c); }
+  /* 「項目: 目安」の箇条書きは表にする */
+  article ul.pairs { border-top:1px solid var(--line); }
+  article ul.pairs li { display:grid; grid-template-columns:7.5em 1fr; gap:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--line); }
+  article ul.pairs li::before { display:none; }
+  .k { font-weight:500; }
+  .v { font-family:var(--mincho); font-weight:700; font-size:1.02rem; color:var(--ink); }
+  /* 挨拶の文例は便箋風 */
+  article pre { margin-top:18px; padding:0 22px; white-space:pre-wrap; word-break:break-word; font-family:var(--mincho);
+    font-size:1rem; line-height:2.3; background:#fff; border:1px solid var(--line);
+    background-image:linear-gradient(transparent calc(2.3em - 1px), var(--line) 0); background-size:100% 2.3em;
+    background-position:0 0; }
+  article p.q { margin-top:26px; padding-left:2em; text-indent:-2em; font-family:var(--mincho); font-weight:700; font-size:1.04rem; }
+  article p.q::before { content:"問"; display:inline-block; width:1.5em; margin-right:.5em; text-indent:0; text-align:center;
+    color:#fff; background:var(--c); font-size:.8rem; line-height:1.6; vertical-align:.12em; }
+  .more { margin-top:52px; }
+  .more h2 { font-size:1rem; color:var(--muted); font-family:var(--gothic); font-weight:500; margin:0 0 4px; }
+  .more h2::before { display:none; }
+
+  /* 会社の案内 */
+  .house { margin-top:64px; padding:30px 26px; background:var(--tint); text-align:center; }
+  .house .seal { margin:0 auto 12px; }
+  .house p { font-family:var(--mincho); font-weight:700; letter-spacing:.06em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin-top:16px; padding:0 28px;
+    background:var(--c); color:#fff; font-size:.92rem; text-decoration:none; letter-spacing:.04em; }
+  .btn:hover { background:color-mix(in srgb, var(--c) 86%, #000); }
+  footer { padding:26px 0 40px; text-align:center; color:var(--muted); font-size:.72rem; line-height:1.9; }
+  @media (max-width:420px) {
+    .cover { padding:28px 22px 26px; gap:18px; }
+    .cover h1 { font-size:1.85rem; }
+    article h1 { font-size:1.42rem; }
+    article ul.pairs li { grid-template-columns:6em 1fr; gap:10px; }
+  }
+</style>
+<style>
+  .tool-head { display:flex; align-items:center; gap:18px; margin-top:26px; padding:26px 24px; background:var(--tint);
+    border:1px solid color-mix(in srgb, var(--c) 30%, var(--paper));
+    box-shadow:inset 0 0 0 6px var(--tint), inset 0 0 0 7px color-mix(in srgb, var(--c) 30%, var(--paper)); }
+  .tool-head .seal { width:52px; height:52px; border-width:2px; }
+  .tool-head .seal span { font-size:.9rem; }
+  .tool-head .seal.latin span { font-size:1.1rem; }
+  .tool-head h1 { font-family:var(--mincho); font-weight:700; font-size:1.55rem; line-height:1.45; letter-spacing:.08em; }
+  .tool-head p { margin-top:2px; font-size:.84rem; line-height:1.8; color:var(--muted); }
+  .input-card { margin-top:20px; padding:22px 20px 20px; background:#fff; border:1px solid var(--line); }
+  .input-card label { display:block; font-family:var(--mincho); font-weight:700; font-size:1.08rem; letter-spacing:.05em; }
+  .input-card .hint { margin-top:2px; font-size:.82rem; color:var(--muted); line-height:1.7; }
+  .input-card input[type=date] { display:block; width:100%; min-height:58px; margin-top:12px; padding:0 14px; font:inherit; font-size:1.2rem;
+    color:var(--ink); background:var(--paper); border:1.5px solid var(--c); border-radius:0; -webkit-appearance:none; appearance:none; }
+  .input-card input[type=date]:focus-visible { outline:3px solid color-mix(in srgb, var(--c) 35%, transparent); outline-offset:2px; }
+  button.go, button.cal { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; margin-top:12px; padding:0 20px;
+    border:0; border-radius:0; background:var(--c); color:#fff; font:inherit; font-size:1rem; letter-spacing:.06em; cursor:pointer; }
+  button.go:hover, button.cal:hover { background:color-mix(in srgb, var(--c) 86%, #000); }
+  button.go:focus-visible, button.cal:focus-visible { outline:3px solid color-mix(in srgb, var(--c) 35%, transparent); outline-offset:2px; }
+  .privacy { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:.82rem; line-height:1.8; color:var(--muted); }
+  .demo { margin-top:8px; padding:6px 0; background:none; border:0; font:inherit; font-size:.82rem; color:var(--muted);
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  #result[hidden], button.cal[hidden], .over-note[hidden], .err[hidden] { display:none; }
+  .err { margin-top:10px; font-size:.86rem; color:#8a4b3c; }
+  .lead-line { margin-top:12px; font-size:.86rem; color:var(--muted); line-height:1.8; }
+  .lead-line b { font-family:var(--mincho); color:var(--ink); font-size:1rem; }
+
+  .hy { list-style:none; }
+  .hy li { padding:16px 0 18px; border-bottom:1px solid var(--line); }
+  .hy-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .hy-name { font-family:var(--mincho); font-weight:700; font-size:1.12rem; letter-spacing:.04em; }
+  .hy-name small { margin-left:8px; font-family:var(--gothic); font-weight:400; font-size:.7rem; color:var(--muted); letter-spacing:.02em; }
+  .hy-date { font-family:var(--mincho); font-weight:700; font-size:1.02rem; }
+  .hy-sub { display:flex; align-items:center; gap:8px; margin-top:4px; font-size:.82rem; color:var(--muted); min-height:1.6em; }
+  .hy li.past .hy-name, .hy li.past .hy-date { color:var(--muted); font-weight:500; }
+  .hy li.next { background:var(--tint); margin:0 -12px; padding-left:12px; padding-right:12px; border-bottom-color:color-mix(in srgb, var(--c) 25%, var(--paper)); }
+  .tag { display:inline-block; padding:1px 9px; background:var(--c); color:#fff; font-size:.72rem; letter-spacing:.06em; line-height:1.7; }
+  .btn-s { display:flex; align-items:center; justify-content:center; min-height:46px; margin-top:12px; padding:0 16px; border:1px solid var(--c);
+    color:var(--c); background:#fff; font-size:.88rem; text-decoration:none; letter-spacing:.04em; }
+  .btn-s:hover { background:var(--c); color:#fff; }
+  .past .btn-s { display:none; }
+  .fine { margin-top:14px; font-size:.78rem; line-height:1.85; color:var(--muted); }
+
+  .pc { list-style:none; }
+  .pc li { margin-top:14px; padding:18px 18px 16px; background:#fff; border:1px solid var(--line); border-left:3px solid var(--c); }
+  .pc li.over { border-left-color:#b08a7a; background:color-mix(in srgb, #b08a7a 6%, #fff); }
+  .pc li.soon { border-left-color:var(--c); box-shadow:0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
+  .pc-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .pc-head h3 { font-family:var(--mincho); font-weight:700; font-size:1.08rem; line-height:1.55; letter-spacing:.03em; }
+  .badge { flex:none; padding:1px 10px; margin-top:2px; font-size:.74rem; line-height:1.8; letter-spacing:.04em; border:1px solid var(--line); color:var(--muted); background:var(--paper); }
+  .over .badge { color:#7a4a3a; border-color:#c9ab9d; background:#f7ede8; }
+  .soon .badge { color:#fff; border-color:var(--c); background:var(--c); }
+  .pc-due { margin-top:6px; font-size:.84rem; line-height:1.8; color:var(--muted); }
+  .pc-due b { display:block; font-family:var(--mincho); font-size:1.12rem; color:var(--ink); letter-spacing:.03em; }
+  .pc-where, .pc-memo { margin-top:8px; font-size:.84rem; line-height:1.85; }
+  .pc-where span { color:var(--muted); }
+  .pc-link { display:inline-block; margin-top:8px; padding:6px 0; font-size:.84rem; color:var(--c); text-underline-offset:3px; }
+  .pc-ask { margin-top:2px; font-size:.74rem; color:var(--muted); }
+  .over-note { margin-top:14px; padding:10px 14px; background:#f7ede8; font-size:.8rem; line-height:1.8; color:#6b4a3e; }
+  @media (max-width:420px) {
+    .tool-head { padding:22px 18px; gap:14px; }
+    .tool-head h1 { font-size:1.38rem; }
+    .hy li.next { margin:0 -8px; padding-left:8px; padding-right:8px; }
+  }
+  @media (prefers-reduced-motion:no-preference) { button.go, button.cal, .btn-s { transition:background .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="index.html"><span class="seal" aria-hidden="true"><span>しののめ</span></span><span class="name">しののめ典礼社（見本）</span></a></div></div>
+<main class="wrap">
+  <div class="tool-head"><span class="seal" aria-hidden="true"><span>しののめ</span></span><div><h1>手続きと法要のしおり</h1><p>しののめ典礼社（見本）からご遺族の方へ</p></div></div>
+
+  <section class="input-card" aria-labelledby="lbl">
+    <label for="d" id="lbl">亡くなった日（命日）</label>
+    <p class="hint">日付を入れると、下に法要の日と手続きの期限が出ます。</p>
+    <input type="date" id="d" min="1950-01-01">
+    <button type="button" class="go" id="go">一覧を見る</button>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button type="button" class="demo" id="demo">試しに日付を入れてみる（見本）</button>
+    <p class="privacy">入力した日付はこの端末の中だけで計算し、どこにも送りません。カレンダーに入れた予定は、お使いのカレンダーアプリの設定（同期など）に従います。</p>
+  </section>
+
+  <div id="result" hidden>
+    <section class="group">
+      <h2>法要の日</h2>
+      <p class="lead-line">命日　<b id="deathText"></b></p>
+      <button type="button" class="cal" id="calBtn">法要の日をカレンダーに入れる</button>
+      <p class="fine" id="calNote">これからの法要が、終日の予定として入ります。2週間前と前日の朝9時にお知らせが出ます（お使いのカレンダーアプリの設定によります）。</p>
+      <ul class="hy" id="hyList"></ul>
+      <p class="fine">数え方は、命日を1日目とする地域と、前日から数える地域など、地域や宗派によって異なることがあります（関西の一部では前日から数える等）。実際の日取りは、ご家族とお寺・葬儀社でご相談のうえ、この日の前の土日などに行うのが一般的です。</p>
+    </section>
+
+    <section class="group">
+      <h2>手続きの期限（国の制度の主なもの）</h2>
+      <p class="fine" style="margin-top:12px">命日を、亡くなったことを知った日として数えた目安です。期限の起算日は手続きごとに異なり、特別な事情で変わることもあります。相続放棄・相続登記・相続税などは、「知った日」が命日と違うことがあります（疎遠だった場合など）。</p>
+      <p class="over-note" id="overNote" hidden>目安の日を過ぎた手続きは、窓口や専門家に早めにご相談ください。</p>
+      <ul class="pc" id="pcList"></ul>
+    </section>
+  </div>
+
+  <section class="house">
+    <span class="seal" aria-hidden="true"><span>しののめ</span></span>
+    <p>しののめ典礼社（見本）</p>
+    <a class="btn" href="https://example.com/contact" rel="noopener">お問い合わせ</a>
+  </section>
+</main>
+<footer><div class="wrap">一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります<br>記事提供：GURUTTO</div></footer>
+<script>
+(function () {
+  var NAME = "しののめ典礼社（見本）", URL_ = "https://example.com/contact";
+  var PROCS = [{"key": "death", "title": "死亡届", "kind": "d", "n": 7, "rule": "死亡を知った日から7日以内", "where": "市区町村の戸籍の窓口（死亡地・本籍地・届出人の所在地など）", "memo": "国外で亡くなった場合は、知った日から3か月以内です。葬儀社に代行を頼めることもあります。", "url": "https://laws.e-gov.go.jp/law/322AC0000000224", "link": "戸籍法（e-Gov法令検索・第86条）"}, {"key": "setai", "title": "世帯主の変更（世帯変更届）", "kind": "d", "n": 14, "rule": "変更があった日から14日以内", "where": "市区町村の住民登録の窓口", "memo": "亡くなった方が世帯主だった場合など、世帯主に変更があるときの届出です。該当するかは窓口でご確認ください。", "url": "https://laws.e-gov.go.jp/law/342AC0000000081", "link": "住民基本台帳法（e-Gov法令検索・第25条）"}, {"key": "houki", "title": "相続放棄", "kind": "m", "n": 3, "rule": "相続があったと知ったときから3か月以内", "where": "亡くなった方の最後の住所地の家庭裁判所", "overNote": "目安の日を過ぎている場合は、家庭裁判所や専門家に早めにご相談ください。", "memo": "財産も借金も引き継がない場合の手続きです。判断の材料が足りないときは、期間を延ばす申立てもあります。", "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html", "link": "裁判所：相続の放棄の申述"}, {"key": "jun", "title": "準確定申告", "kind": "m", "n": 4, "rule": "相続の開始を知った日の翌日から4か月以内", "where": "亡くなった方の住所地を管轄する税務署", "memo": "亡くなった方に確定申告が必要だった場合に、1月1日から亡くなった日までの分を相続人が申告します。", "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm", "link": "国税庁：納税者が死亡したときの確定申告（No.2022）"}, {"key": "souzoku", "title": "相続税の申告", "kind": "m", "n": 10, "rule": "亡くなったことを知った日の翌日から10か月以内", "where": "亡くなった方の住所地を管轄する税務署", "memo": "相続税がかかる場合の申告です。申告が必要かどうかは、国税庁のページや税務署でご確認ください。", "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm", "link": "国税庁：相続税の申告と納税（No.4205）"}, {"key": "maisou", "title": "埋葬料・埋葬費（健康保険）", "kind": "y", "n": 2, "rule": "死亡日の翌日から2年（時効）", "where": "加入していた健康保険（協会けんぽの場合は協会けんぽの支部）", "memo": "亡くなった方が会社などの健康保険に入っていた場合です（被扶養者の場合は扱いが異なります）。国民健康保険の葬祭費は市区町村へ。", "url": "https://www.kyoukaikenpo.or.jp/benefit/burial_charges/", "link": "協会けんぽ：埋葬料・埋葬費"}, {"key": "touki", "title": "相続登記（不動産の名義変更）", "kind": "y", "n": 3, "rule": "相続を知った日から3年以内", "special": {"before": "2024-04-01", "due": "2027-03-31"}, "where": "不動産の所在地を管轄する法務局", "memo": "ご自身が相続人で、不動産を取得したと知った日から3年です。令和6年4月1日より前の相続は令和9年3月31日までです。遺産分割で取得した場合は、分割の日から3年です。正当な理由なく手続きをしないと、過料の対象になる場合があります。", "url": "https://www.moj.go.jp/MINJI/minji05_00565.html", "link": "法務省：相続登記の申請義務化に関するQ&A"}, {"key": "izoku", "title": "遺族年金の請求", "kind": "y", "n": 5, "rule": "受ける権利が生じた日の翌日から5年（時効）", "where": "年金事務所など（加入していた年金により窓口が異なります）", "memo": "亡くなった方に生計を支えられていたご家族が対象になる場合があります。対象かどうかは窓口でご確認ください。時効の年数は年金の種類により異なります（死亡一時金は2年）。", "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/shikyu/20140421-01.html", "link": "日本年金機構：年金の時効"}, {"key": "kokuho", "title": "国民健康保険の資格喪失", "kind": "d", "n": 14, "rule": "死亡から14日以内（市区町村により異なります。死亡届で足りる場合もあります）", "where": "市区町村の国民健康保険の窓口", "memo": "国民健康保険に入っていた方の場合です。必要な手続きや持ち物は市区町村により異なります。", "url": "", "link": ""}], MEMS = [{"name": "初七日", "yomi": "しょなのか", "kind": "d", "n": 6}, {"name": "四十九日", "yomi": "しじゅうくにち", "kind": "d", "n": 48}, {"name": "百か日", "yomi": "ひゃっかにち", "kind": "d", "n": 99}, {"name": "一周忌", "yomi": "いっしゅうき", "kind": "y", "n": 1}, {"name": "三回忌", "yomi": "さんかいき", "kind": "y", "n": 2}, {"name": "七回忌", "yomi": "ななかいき", "kind": "y", "n": 6}, {"name": "十三回忌", "yomi": "じゅうさんかいき", "kind": "y", "n": 12}, {"name": "十七回忌", "yomi": "じゅうしちかいき", "kind": "y", "n": 16}, {"name": "二十三回忌", "yomi": "にじゅうさんかいき", "kind": "y", "n": 22}, {"name": "二十七回忌", "yomi": "にじゅうしちかいき", "kind": "y", "n": 26}, {"name": "三十三回忌", "yomi": "さんじゅうさんかいき", "kind": "y", "n": 32}];
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $('d'), deathDate = null, futureMems = [];
+
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addMonths(d, n) {
+    var m = d.getMonth() + n, last = new Date(d.getFullYear(), m + 1, 0).getDate();
+    return new Date(d.getFullYear(), m, Math.min(d.getDate(), last));
+  }
+  function calc(d, kind, n) { return kind === 'd' ? addDays(d, n) : kind === 'm' ? addMonths(d, n) : addMonths(d, n * 12); }
+  function fmt(d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD[d.getDay()] + '）'; }
+  function diffDays(a, b) { return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000); }
+  function remain(n) {
+    if (n === 0) return '今日';
+    if (n < 100) return 'あと' + n + '日';
+    if (n < 365) return 'あと約' + Math.round(n / 30) + 'か月';
+    var y = Math.floor(n / 365), m = Math.round((n - y * 365) / 30);
+    return 'あと約' + y + '年' + (m ? m + 'か月' : '');
+  }
+  function ymd(d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function fmtIso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function parse(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+
+  function render() {
+    var err = $('err'); err.hidden = true;
+    var d = parse(input.value), t = today();
+    if (!d) { err.textContent = '日付を入れてください。'; err.hidden = false; $('result').hidden = true; return; }
+    if (diffDays(d, t) > 0) { err.textContent = '今日より前の日付を入れてください。'; err.hidden = false; $('result').hidden = true; return; }
+    deathDate = d;
+    $('deathText').textContent = fmt(d);
+
+    // 法要
+    var ul = $('hyList'); ul.textContent = ''; futureMems = []; var nextDone = false;
+    MEMS.forEach(function (m, idx) {
+      var day = calc(d, m.kind, m.n), diff = diffDays(day, t), past = diff < 0;
+      var li = el('li', past ? 'past' : ''), top = el('div', 'hy-top'), nm = el('span', 'hy-name', m.name);
+      nm.appendChild(el('small', '', m.yomi));
+      top.appendChild(nm); top.appendChild(el('span', 'hy-date', fmt(day))); li.appendChild(top);
+      var sub = el('div', 'hy-sub');
+      if (past) { sub.appendChild(el('span', '', '過ぎました')); }
+      else {
+        if (!nextDone) { li.className = 'next'; sub.appendChild(el('span', 'tag', 'つぎの法要')); nextDone = true; }
+        sub.appendChild(el('span', '', remain(diff)));
+        futureMems.push({ m: m, day: day, idx: idx });
+      }
+      li.appendChild(sub);
+      var b = el('a', 'btn-s', '法要・お返し物を相談する'); b.href = URL_; b.rel = 'noopener noreferrer';
+      b.setAttribute('aria-label', m.name + 'の法要・お返し物を' + NAME + 'へ相談する');
+      li.appendChild(b); ul.appendChild(li);
+    });
+    $('calBtn').hidden = futureMems.length === 0;
+    $('calNote').textContent = futureMems.length ? 'これからの法要が、終日の予定として入ります。2週間前と前日の朝9時にお知らせが出ます（お使いのカレンダーアプリの設定によります）。' : '予定に入れられる、これからの法要はありません。';
+
+    // 手続き
+    var items = PROCS.map(function (p) { var due = calc(d, p.kind, p.n);
+      if (p.special && fmtIso(d) < p.special.before) due = parse(p.special.due);
+      return { p: p, due: due, diff: diffDays(due, t) }; });
+    items.sort(function (x, y) { return x.due - y.due; });
+    var pl = $('pcList'); pl.textContent = ''; var anyOver = false;
+    items.forEach(function (it) {
+      var cls = it.diff < 0 ? 'over' : it.diff <= 30 ? 'soon' : '';
+      if (it.diff < 0) anyOver = true;
+      var li = el('li', cls), head = el('div', 'pc-head');
+      head.appendChild(el('h3', '', it.p.title));
+      head.appendChild(el('span', 'badge', it.diff < 0 ? '目安の日を過ぎています' : remain(it.diff)));
+      li.appendChild(head);
+      var due = el('p', 'pc-due', it.p.rule); var b = el('b', '', '期限の目安　' + fmt(it.due)); due.insertBefore(b, due.firstChild);
+      li.appendChild(due);
+      var w = el('p', 'pc-where'); w.appendChild(el('span', '', 'どこで　')); w.appendChild(document.createTextNode(it.p.where)); li.appendChild(w);
+      li.appendChild(el('p', 'pc-memo', it.p.memo));
+      if (it.p.url) { var a = el('a', 'pc-link', it.p.link + '（公式ページ）'); a.href = it.p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.appendChild(a); }
+      else { li.appendChild(el('p', 'pc-memo', 'お住まいの市区町村のホームページや窓口でご確認ください。')); }
+      if (it.diff < 0 && it.p.overNote) li.appendChild(el('p', 'pc-memo', it.p.overNote));
+      li.appendChild(el('p', 'pc-ask', '詳しくは、お住まいの市区町村・専門家にご確認ください。'));
+      pl.appendChild(li);
+    });
+    $('overNote').hidden = !anyOver;
+    $('result').hidden = false;
+  }
+
+  // ---- iCalendar（CRLF・UTF-8・75バイトで折り返し） ----
+  function esc(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function fold(line) {
+    var enc = new TextEncoder(), out = [], cur = '', bytes = 0, limit = 75;
+    Array.from(line).forEach(function (ch) {
+      var n = enc.encode(ch).length;
+      if (bytes + n > limit) { out.push(cur); cur = ' '; bytes = 1; limit = 75; }
+      cur += ch; bytes += n;
+    });
+    out.push(cur); return out.join('\r\n');
+  }
+  function buildIcs() {
+    var now = new Date(), stamp = now.getUTCFullYear() + ('0' + (now.getUTCMonth() + 1)).slice(-2) + ('0' + now.getUTCDate()).slice(-2) +
+      'T' + ('0' + now.getUTCHours()).slice(-2) + ('0' + now.getUTCMinutes()).slice(-2) + ('0' + now.getUTCSeconds()).slice(-2) + 'Z';
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//aftercare//JA', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc('法要の予定')];
+    futureMems.forEach(function (f) {
+      var memo = '命日から数えた目安の日です。実際の日取りは、ご家族とお寺・葬儀社でご相談ください。\n法要・お返し物のご相談は ' + NAME + ' お問い合わせ：' + URL_;
+      L.push('BEGIN:VEVENT', 'UID:' + ymd(deathDate) + '-m' + f.idx + '-' + ymd(f.day) + '@aftercare.example.com', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + ymd(f.day), 'DTEND;VALUE=DATE:' + ymd(addDays(f.day, 1)),
+        'SUMMARY:' + esc(f.m.name + '（法要）'), 'DESCRIPTION:' + esc(memo), 'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(f.m.name + 'の2週間前です'), 'TRIGGER:-P13DT15H', 'END:VALARM',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('明日は' + f.m.name + 'です'), 'TRIGGER:-PT15H', 'END:VALARM',
+        'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  }
+  function download() {
+    if (!futureMems.length) return;
+    var blob = new Blob([buildIcs()], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'houyou.ics';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  var max = today(); input.max = max.getFullYear() + '-' + ('0' + (max.getMonth() + 1)).slice(-2) + '-' + ('0' + max.getDate()).slice(-2);
+  $('go').addEventListener('click', render);
+  input.addEventListener('change', function () { if (input.value) render(); });
+  $('calBtn').addEventListener('click', download);
+  var demo = $('demo');
+  if (demo) demo.addEventListener('click', function () {
+    var d = addDays(today(), -30);
+    input.value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); render();
+  });
+})();
+</script>
+</body>
+</html>

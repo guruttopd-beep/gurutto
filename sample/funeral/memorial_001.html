@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>一周忌・三回忌…年忌法要の数え方と一覧｜しののめ典礼社（見本）</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --c:#4a5d6e; --paper:#f6f7f6; --ink:#25292d;
+    --muted:color-mix(in srgb, var(--ink) 62%, var(--paper));
+    --line:color-mix(in srgb, var(--ink) 13%, var(--paper));
+    --tint:color-mix(in srgb, var(--c) 7%, var(--paper));
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--gothic); font-size:16px; line-height:1.95; color:var(--ink); background:var(--paper);
+    -webkit-text-size-adjust:100%; font-feature-settings:"palt" 0; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--c); outline-offset:3px; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 22px; }
+
+  /* 上の帯：印＋会社名 */
+  .bar { border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; gap:12px; min-height:64px; }
+  .bar a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .seal { flex:none; display:grid; place-items:center; width:38px; height:38px; border:1.5px solid var(--c);
+    border-radius:3px; color:var(--c); font-family:var(--mincho); font-weight:700; line-height:1; }
+  .seal span { writing-mode:vertical-rl; font-size:.72rem; letter-spacing:.06em; }
+  .seal.latin span { writing-mode:horizontal-tb; font-size:.86rem; letter-spacing:.04em; }
+  .bar .name { font-family:var(--mincho); font-weight:700; font-size:.98rem; letter-spacing:.08em; }
+
+  /* 表紙（一覧ページだけ） */
+  .cover { display:flex; flex-direction:row-reverse; align-items:flex-end; justify-content:space-between; gap:28px;
+    margin-top:28px; padding:38px 34px 36px; background:var(--tint); border:1px solid color-mix(in srgb, var(--c) 30%, var(--paper));
+    box-shadow:inset 0 0 0 7px var(--tint), inset 0 0 0 8px color-mix(in srgb, var(--c) 30%, var(--paper)); }
+  .cover h1 { writing-mode:vertical-rl; white-space:nowrap; font-family:var(--mincho); font-weight:700; font-size:2.15rem; line-height:1.3;
+    letter-spacing:.14em; color:var(--ink); }
+  .cover .lead { max-width:13em; font-size:.92rem; line-height:2; color:var(--muted); }
+  .cover .seal { width:64px; height:64px; margin-bottom:22px; border-width:2px; }
+  .cover .seal span { font-size:1.05rem; }
+  .cover .seal.latin span { font-size:1.3rem; }
+
+  /* 一覧 */
+  .group { margin-top:46px; }
+  .group h2 { font-family:var(--mincho); font-weight:700; font-size:1.18rem; letter-spacing:.06em; color:var(--c);
+    padding-bottom:10px; border-bottom:1px solid var(--c); }
+  .toc { list-style:none; }
+  .toc a { display:block; padding:18px 0 16px; border-bottom:1px solid var(--line); text-decoration:none; }
+  .toc .t { display:block; font-family:var(--mincho); font-weight:700; font-size:1.04rem; line-height:1.6; text-wrap:pretty; }
+  .toc .s { display:block; margin-top:4px; font-size:.82rem; line-height:1.75; color:var(--muted);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .toc a:hover .t { color:var(--c); }
+
+  /* 記事 */
+  .crumb { margin-top:26px; font-size:.8rem; color:var(--muted); }
+  .crumb a { text-decoration:none; border-bottom:1px solid var(--line); }
+  article h1 { margin-top:10px; font-family:var(--mincho); font-weight:700; font-size:1.62rem; line-height:1.55;
+    letter-spacing:.03em; text-wrap:balance; }
+  .note-top { margin-top:16px; padding:10px 14px; background:var(--tint); font-size:.8rem; line-height:1.8; color:var(--muted); }
+  article h2 { margin-top:44px; font-family:var(--mincho); font-weight:700; font-size:1.22rem; line-height:1.6; }
+  article h2::before { content:""; display:block; width:22px; height:2px; margin-bottom:12px; background:var(--c); }
+  article p { margin-top:14px; }
+  article ul { margin-top:14px; list-style:none; }
+  article li { position:relative; padding-left:1.1em; margin-top:8px; }
+  article li::before { content:""; position:absolute; left:.15em; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--c); }
+  /* 「項目: 目安」の箇条書きは表にする */
+  article ul.pairs { border-top:1px solid var(--line); }
+  article ul.pairs li { display:grid; grid-template-columns:7.5em 1fr; gap:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--line); }
+  article ul.pairs li::before { display:none; }
+  .k { font-weight:500; }
+  .v { font-family:var(--mincho); font-weight:700; font-size:1.02rem; color:var(--ink); }
+  /* 挨拶の文例は便箋風 */
+  article pre { margin-top:18px; padding:0 22px; white-space:pre-wrap; word-break:break-word; font-family:var(--mincho);
+    font-size:1rem; line-height:2.3; background:#fff; border:1px solid var(--line);
+    background-image:linear-gradient(transparent calc(2.3em - 1px), var(--line) 0); background-size:100% 2.3em;
+    background-position:0 0; }
+  article p.q { margin-top:26px; padding-left:2em; text-indent:-2em; font-family:var(--mincho); font-weight:700; font-size:1.04rem; }
+  article p.q::before { content:"問"; display:inline-block; width:1.5em; margin-right:.5em; text-indent:0; text-align:center;
+    color:#fff; background:var(--c); font-size:.8rem; line-height:1.6; vertical-align:.12em; }
+  .more { margin-top:52px; }
+  .more h2 { font-size:1rem; color:var(--muted); font-family:var(--gothic); font-weight:500; margin:0 0 4px; }
+  .more h2::before { display:none; }
+
+  /* 会社の案内 */
+  .house { margin-top:64px; padding:30px 26px; background:var(--tint); text-align:center; }
+  .house .seal { margin:0 auto 12px; }
+  .house p { font-family:var(--mincho); font-weight:700; letter-spacing:.06em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin-top:16px; padding:0 28px;
+    background:var(--c); color:#fff; font-size:.92rem; text-decoration:none; letter-spacing:.04em; }
+  .btn:hover { background:color-mix(in srgb, var(--c) 86%, #000); }
+  footer { padding:26px 0 40px; text-align:center; color:var(--muted); font-size:.72rem; line-height:1.9; }
+  @media (max-width:420px) {
+    .cover { padding:28px 22px 26px; gap:18px; }
+    .cover h1 { font-size:1.85rem; }
+    article h1 { font-size:1.42rem; }
+    article ul.pairs li { grid-template-columns:6em 1fr; gap:10px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="index.html"><span class="seal" aria-hidden="true"><span>しののめ</span></span><span class="name">しののめ典礼社（見本）</span></a></div></div>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">参列者向けのマナー</a>　／　法事・法要</p>
+  <article>
+  <h1>一周忌・三回忌…年忌法要の数え方と一覧</h1>
+  <p class="note-top">※一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります。</p>
+  <p>法事は「回忌」という数え方で行うため、思ったより早いタイミングで訪れます。ここでは代表的な年忌の種類と数え方の基本を整理します。</p>
+  <h2>年忌法要とは</h2>
+  <ul>
+  <li>亡くなった方の命日に合わせて営む法要</li>
+  <li>「〇回忌」の数字は、亡くなった年を1回目と数える独特の数え方</li>
+  </ul>
+  <h2>主な年忌の一覧</h2>
+  <ul>
+  <li>一周忌:亡くなってから満1年</li>
+  <li>三回忌:満2年(死亡年を含めて3年目)</li>
+  <li>七回忌:満6年</li>
+  <li>十三回忌:満12年</li>
+  <li>十七回忌・二十三回忌・二十七回忌・三十三回忌…と続く</li>
+  <li>三十三回忌または五十回忌を「弔い上げ」として年忌法要を終える家庭が多い</li>
+  </ul>
+  <h2>数え方で迷ったら</h2>
+  <ul>
+  <li>「満年数+1」と覚えると分かりやすい(三回忌なら満2年+1)</li>
+  <li>菩提寺や葬儀を頼んだ葬儀社に確認すると確実</li>
+  <li>家族間で日程がずれる場合は、命日より前の休日に前倒しするのが一般的なマナー</li>
+  </ul>
+  <h2>よくある迷い</h2>
+  <p class="q">命日の日付が分からないときは、どうすればよいですか</p>
+  <p>過去帳や、葬儀の際の記録、お墓の墓誌などで確認できる場合があります。菩提寺があれば、お寺に問い合わせると分かることもあります。分からない場合は、親族に聞いてみるのも一つの方法です。</p>
+  <p class="q">法要は、命日の当日に行わなければなりませんか</p>
+  <p>命日当日でなくても、参列者の都合に合わせて、前後の休日に行うのが一般的とされています。ただし、命日より遅らせるよりは、前倒しにするのがよいとされています。僧侶の都合もあるため、早めに相談すると安心です。</p>
+  <p class="q">回忌ごとに、毎回大きな法要を行う必要がありますか</p>
+  <p>家族の事情や、親族の人数、地域の習慣によって異なります。一周忌や三回忌までは、親族を招いて行い、それ以降は家族だけで営む場合もあります。年忌ごとに規模を小さくしていく家も多いようです。</p>
+  <p class="q">法要の案内状は、いつごろ出せばよいですか</p>
+  <p>日程が決まったら、参列してもらう方に、できるだけ早めに案内を出すのが一般的とされています。電話やメッセージで知らせる家もあり、地域や家のやり方によって違う場合があります。僧侶や会場の予約は、案内より先に済ませておくと安心です。</p>
+  <h2>宗派や地域によって違うこと</h2>
+  <p>年忌法要の呼び方や、行う回数は、宗派や地域によって違う場合があります。数え方は一般的な考え方を紹介していますが、家や寺院ごとの決まりがある場合は、そちらに従うのがよいでしょう。案内状を出すときには、日時や会場のほか、服装や会食の有無なども、あわせて伝えておくと親切です。また、お供え物や供花の準備、墓参りの有無など、当日の流れも、事前に家族で話し合っておくと、慌てずに進めやすくなります。</p>
+  <section class="more"><h2>あわせて読む</h2><ul class="toc"><li><a href="memorial_002.html"><span class="t">お布施の相場はいくら？金額の目安と表書きの書き方</span></a></li><li><a href="memorial_003.html"><span class="t">法要に参列するときの服装は？「平服」の意味と回数別の目安</span></a></li></ul></section>
+  </article>
+  <section class="house">
+    <span class="seal" aria-hidden="true"><span>しののめ</span></span>
+    <p>しののめ典礼社（見本）</p>
+    <a class="btn" href="https://example.com/contact" rel="noopener">お問い合わせ</a>
+  </section>
+</main>
+<footer><div class="wrap">一般的な目安です。地域や宗派・ご家庭のしきたりで異なることがあります<br>記事提供：GURUTTO</div></footer>
+
+</body>
+</html>
